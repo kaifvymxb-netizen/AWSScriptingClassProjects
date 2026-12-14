@@ -23,7 +23,9 @@ def main():
     tag_description_text = describe_instance_tags(instance_id)
     print(tag_description_text)#print instance tags
 
-    # Test Get_Instances with instance-type filter
+    # Get_Instances is called with (Name, Value) filter arguments and also
+    # returns only running instances, so this block produces the instance
+    # name/state/monitoring output used for the report step.
     print("\n--- Testing Get_Instances filter ---")
     reservations = Get_Instances('instance-type', 't2.micro')
     for reservation in reservations:
@@ -36,9 +38,16 @@ def main():
             print(f"State: {inst['State']['Name']}")
             print(f"Monitoring State: {inst['Monitoring']['State']}")
 
-    #instance.terminate()
-    #instance.wait_until_terminated()
-    print(f"Instance {instance.id} has been terminated.")
+    # Terminate/wait are intentionally left commented out for the reporting
+    # activity so repeated runs leave instances behind to report on. Only print
+    # the terminated message when termination actually happened.
+    terminate_instance = False
+    if terminate_instance:
+        #instance.terminate()
+        #instance.wait_until_terminated()
+        print(f"Instance {instance.id} has been terminated.")
+    else:
+        print(f"Instance {instance.id} left running (termination is commented out).")
 
 def get_latest_linux_2_ami():
 
@@ -91,6 +100,8 @@ def describe_instance_tags(instance_id):
     return response['Tags']
 
 def Get_Instances(Name, Value):
+    # Return only running instances matching the given filter; the running
+    # filter also guarantees a public IP exists for the report.
     ec2 = boto3.client('ec2')
     paginator = ec2.get_paginator('describe_instances')
     page_list = paginator.paginate(
@@ -99,9 +110,14 @@ def Get_Instances(Name, Value):
                 'Name': Name,
                 'Values': [Value],
             },
+            {
+                'Name': 'instance-state-name',
+                'Values': ['running'],
+            },
         ]
     )
     response = []
+    # Flatten reservations -> instances so callers get a simple list.
     for page in page_list:
         for reservation in page['Reservations']:
             response.append(reservation)

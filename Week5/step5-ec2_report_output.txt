@@ -1,18 +1,29 @@
-Retreieval Successful.
-Latest Amazon Linux 2 AMI ID: ami-002db1d61667182d2
-EC2 Instance Creation Successful. Instance ID: i-066fcc60d05202099
-Instance ID: i-066fcc60d05202099
+Instance Id: i-08dd4d4f538b8f3c0
+Instance Name: Week3Instance
+Instance Type: t2.micro
 State: running
-Public DNS: ec2-100-59-186-193.compute-1.amazonaws.com
-Public IP: 100.59.186.193
-Instance is now running and details are now updated.
-[{'Key': 'Name', 'ResourceId': 'i-066fcc60d05202099', 'ResourceType': 'instance', 'Value': 'Week3Instance'}, {'Key': 'OwnerName', 'ResourceId': 'i-066fcc60d05202099', 'ResourceType': 'instance', 'Value': 'Kai'}, {'Key': 'Week', 'ResourceId': 'i-066fcc60d05202099', 'ResourceType': 'instance', 'Value': 'Week3'}]
+Public IP Address: 98.84.125.68
+Monitoring State: disabled
 
---- Testing Get_Instances filter ---
+Instance Id: i-0e3eabfa2204fd36c
 Instance Name: Week3Instance
+Instance Type: t2.micro
 State: running
+Public IP Address: 54.208.27.198
 Monitoring State: disabled
+
+Instance Id: i-0898947b26a00af9b
 Instance Name: Week3Instance
+Instance Type: t2.micro
 State: running
+Public IP Address: 13.218.123.66
 Monitoring State: disabled
-Instance i-066fcc60d05202099 has been terminated.
+
+Instance Id: i-0983ea61eb7239972
+Instance Name: Week3Instance
+Instance Type: t2.micro
+State: running
+Public IP Address: 34.224.18.91
+Monitoring State: disabled
+
+Wrote 4 row(s) to export.csv

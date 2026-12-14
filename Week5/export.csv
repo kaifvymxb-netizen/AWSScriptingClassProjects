@@ -1,2 +1,5 @@
 InstanceId,InstanceName,InstanceType,State,PublicIpAddress,MonitoringState
-i-015972a1f99505718,Week3Instance,t2.micro,stopped,N/A,disabled
+i-08dd4d4f538b8f3c0,Week3Instance,t2.micro,running,98.84.125.68,disabled
+i-0e3eabfa2204fd36c,Week3Instance,t2.micro,running,54.208.27.198,disabled
+i-0898947b26a00af9b,Week3Instance,t2.micro,running,13.218.123.66,disabled
+i-0983ea61eb7239972,Week3Instance,t2.micro,running,34.224.18.91,disabled
