@@ -1,0 +1,19 @@
+Monitor Keys, File Transfers, and 
+
+Keys 
+ client: kms
+ functions: list_aliases()
+ elements: Aliases[].AliasName, Aliases[].TargetKeyId
+To find keys that don't seem to have an owner(?)
+
+Security group changes
+client: cloudtrail
+function: lookup_events()
+elements: .username
+to see who made SG changes
+
+Outside access attempts
+    client: cloudtrail
+    functions: lookup_events()
+    elements: Events[].CloudTrailEvent -> sourceIPAddress, vpcEndpointId, userIdentity.arn, requestParameters.bucketName, errorCode
+   To spot PutBucketPolicy/PutBucketAcl/GetObject calls coming from IPs outside our network or not through our VPC endpoint.
